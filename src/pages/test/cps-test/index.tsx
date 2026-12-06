@@ -86,6 +86,7 @@ const CpsTest = () => {
   const [history, setHistory] = useState<Attempt[]>([]);
   const times = useRef<number[]>([]);
   const timer = useRef<number | null>(null);
+  const over = useRef(false);
 
   useEffect(() => setHistory(loadHistory()), []);
   useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
@@ -93,6 +94,7 @@ const CpsTest = () => {
   const reset = (m: Mode = mode) => {
     if (timer.current) window.clearInterval(timer.current);
     times.current = [];
+    over.current = false;
     setMode(m);
     setPhase("idle");
     setClicks(0);
@@ -102,7 +104,9 @@ const CpsTest = () => {
 
   const finish = () => {
     if (timer.current) window.clearInterval(timer.current);
+    over.current = true;
     const t = times.current;
+    setClicks(t.length);
     const g = t.slice(1).map((x, i) => Math.round(x - t[i]));
     setGaps(g);
     setPhase("done");
@@ -124,7 +128,7 @@ const CpsTest = () => {
   };
 
   const onClick = () => {
-    if (phase === "done") return;
+    if (over.current) return;
     const now = performance.now();
     if (phase === "idle") {
       const end = now + mode * 1000;
