@@ -22,7 +22,7 @@ const testSlugs = [
   'moral-alignment-test', 'introvert-extrovert-test', 'emotional-intelligence-test',
   'career-aptitude-test', 'communication-style-test', 'love-compatibility-test',
   'self-esteem-test', 'anxiety-calm-test', 'mental-age-test', 'dark-triad-test',
-  'toxic-trait-test',
+  'toxic-trait-test', 'cps-test',
 ];
 
 const guideSlugs = [
