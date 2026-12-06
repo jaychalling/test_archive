@@ -285,7 +285,7 @@ const CpsTest = () => {
                     {history.slice(0, 10).map((h) => (
                       <tr key={h.at} className="border-b border-border/50">
                         <td className="py-1 pr-2 tabular-nums">
-                          {new Date(h.at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                          {new Date(h.at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                         </td>
                         <td className="py-1 pr-2">{h.mode}s</td>
                         <td className="py-1 pr-2 tabular-nums font-semibold">{h.cps.toFixed(2)}</td>
