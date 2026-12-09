@@ -40,6 +40,7 @@ import AnxietyCalmTestResult from "./pages/test/anxiety-calm-test/result";
 import MentalAgeTest from "./pages/test/mental-age-test";
 import MentalAgeResult from "./pages/test/mental-age-test/result";
 import CpsTest from "./pages/test/cps-test";
+import ReactionTimeTest from "./pages/test/reaction-time-test";
 import DarkTriadTest from "./pages/test/dark-triad-test";
 import DarkTriadResult from "./pages/test/dark-triad-test/result";
 import ToxicTraitTest from "./pages/test/toxic-trait-test";
@@ -104,6 +105,7 @@ const App = () => (
             <Route path="/test/toxic-trait-test/" element={<ToxicTraitTest />} />
             <Route path="/test/toxic-trait-test/result/" element={<ToxicTraitResult />} />
             <Route path="/test/cps-test/" element={<CpsTest />} />
+            <Route path="/test/reaction-time-test/" element={<ReactionTimeTest />} />
             <Route path="/guides/" element={<GuidesHub />} />
             <Route path="/guides/:slug/" element={<GuidePage />} />
             <Route path="/stats/" element={<Stats />} />
