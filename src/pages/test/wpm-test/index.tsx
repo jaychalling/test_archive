@@ -92,7 +92,7 @@ const scoreTyping = (passage: string, typed: string, seconds: number) => {
     correct,
     wpm: Math.round(correct / 5 / minutes),
     raw: Math.round(typed.length / 5 / minutes),
-    accuracy: typed.length ? Math.round((correct / typed.length) * 100) : 0,
+    accuracy: typed.length ? Math.floor((correct / typed.length) * 100) : 0,
   };
 };
 
